@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Study Tracker</h1>
+    <div id="auth"></div>
+  </header>
+
+  <main id="app">
+    <section class="card" id="goal-card">
+      <h2>Today</h2>
+      <p><span id="today-min">0</span> / <input type="number" id="goal" min="10" step="10"> min goal</p>
+      <div class="bar"><div id="goal-bar"></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Log a session</h2>
+      <form id="session-form">
+        <input type="text" id="subject" placeholder="Subject (e.g. Radar)" required>
+        <input type="text" id="topic" placeholder="Topic (optional)">
+        <input type="number" id="minutes" placeholder="Minutes" min="1" required>
+        <input type="date" id="date" required>
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Time per subject</h2>
+      <div id="subjects"></div>
+    </section>
+
+    <section class="card">
+      <h2>Sessions</h2>
+      <ul id="list"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
